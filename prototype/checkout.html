@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Badge checkout prototype</title>
+<style>
+:root{--ink:#17211c;--soft:#59645e;--line:#d5dcd7;--bg:#f4f6f4;--card:#fff;--accent:#14603f;--tint:#e8f2ec;--bad:#a92b1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+.demo{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+main{max-width:560px;margin:0 auto;padding:24px 16px calc(130px + env(safe-area-inset-bottom))}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+h2,legend{font-size:18px;font-weight:650;margin:0;padding:0}
+p{margin:0}
+.soft{color:var(--soft)}
+fieldset{border:0;margin:32px 0 0;padding:0;min-width:0}
+.list{display:grid;gap:8px;margin-top:12px}
+.opt{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}
+.opt input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.opt:has(:checked){border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt:has(:focus-visible){outline:3px solid #7db79a;outline-offset:2px}
+.opt b{font-weight:600}
+.opt span{grid-column:2/-1;color:var(--soft);font-size:15px}
+.price{font-variant-numeric:tabular-nums}
+.field{margin-top:14px}
+.field label{display:block;font-weight:600;margin-bottom:4px}
+.field input{display:block;width:100%;min-width:0;height:48px;border:1px solid #8c9791;border-radius:8px;padding:0 12px;font:inherit;font-size:16px;background:var(--card);color:inherit}
+.field input:focus{outline:3px solid #7db79a;border-color:var(--accent)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+.err{color:var(--bad);font-size:15px;margin-top:4px}
+[aria-invalid=true]{border-color:var(--bad)!important}
+.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar div{max-width:528px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.bar strong{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.bar small{color:var(--soft);font-size:14px}
+button{min-height:50px;border:0;border-radius:10px;background:var(--accent);color:#fff;font:inherit;font-weight:650;padding:8px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid #7db79a;outline-offset:2px}
+.terms{margin-top:28px;font-size:15px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:20px 0}
+dt{color:var(--soft)}dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.link{background:none;color:var(--accent);text-decoration:underline;padding:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<p class="demo">Prototype with fictional data and example prices. No order, no payment.</p>
+<main>
+  <form id="form" novalidate>
+    <h1>Use your Gold badge</h1>
+    <p class="soft">Alpenspore GmbH, 2026 edition. A package is optional. Buying one does not change your result.</p>
+
+    <fieldset><legend>Package</legend><div class="list">
+      <label class="opt"><input type="radio" name="package" value="Visibility" data-price="290" checked><b>Visibility</b><b class="price">CHF 290</b><span>Use the official seal and get your certificate</span></label>
+      <label class="opt"><input type="radio" name="package" value="Premium" data-price="590"><b>Premium</b><b class="price">CHF 590</b><span>Visibility, plus an enhanced profile and a trophy</span></label>
+    </div></fieldset>
+
+    <fieldset><legend>Payment</legend><div class="list">
+      <label class="opt"><input type="radio" name="pay" value="TWINT" checked><b>TWINT</b><span>Active right after payment</span></label>
+      <label class="opt"><input type="radio" name="pay" value="Credit card"><b>Credit card</b><span>Active right after payment</span></label>
+      <label class="opt"><input type="radio" name="pay" value="Google Pay"><b>Google Pay</b><span>Active right after payment</span></label>
+      <label class="opt"><input type="radio" name="pay" value="Bank transfer"><b>Bank transfer</b><span>Invoice due in 10 days, active once your payment arrives</span></label>
+    </div></fieldset>
+
+    <fieldset><legend>Invoice address</legend>
+      <div class="field"><label for="company">Company</label><input id="company" autocomplete="organization" value="Alpenspore GmbH" required></div>
+      <div class="field"><label for="street">Street and number</label><input id="street" autocomplete="street-address" required></div>
+      <div class="two">
+        <div class="field"><label for="zip">Postcode</label><input id="zip" autocomplete="postal-code" inputmode="numeric" maxlength="4" pattern="[1-9][0-9]{3}" required></div>
+        <div class="field"><label for="city">City</label><input id="city" autocomplete="address-level2" required></div>
+      </div>
+    </fieldset>
+
+    <p class="terms soft">Valid for one year. It does not renew automatically. Your order is binding and cannot be returned.</p>
+    <div class="bar"><div><p><strong id="total"></strong><small>one payment</small></p><button id="go"></button></div></div>
+  </form>
+
+  <section id="done" tabindex="-1" style="outline:0" hidden>
+    <h1 id="doneTitle"></h1>
+    <p id="doneText" class="soft"></p>
+    <dl id="summary"></dl>
+    <button class="link" id="back" type="button">Change the order</button>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id), form = $('form');
+const picked = name => form.querySelector(`[name=${name}]:checked`);
+const day = date => date.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+const messages = {company: 'Enter the company name', street: 'Enter the street and number', zip: 'Enter four digits, for example 8001', city: 'Enter the city'};
+
+function update() {
+  const price = 'CHF ' + picked('package').dataset.price;
+  $('total').textContent = price;
+  $('go').textContent = picked('pay').value === 'Bank transfer' ? 'Order with invoice' : 'Pay ' + price;
+}
+function validate(input) {
+  input.value = input.value.trim();
+  const ok = input.checkValidity(), id = input.id + '-error';
+  $(id)?.remove();
+  input.setAttribute('aria-invalid', String(!ok));
+  input.removeAttribute('aria-describedby');
+  if (!ok) {
+    const p = Object.assign(document.createElement('p'), {id, className: 'err', textContent: messages[input.id]});
+    input.after(p);
+    input.setAttribute('aria-describedby', id);
+  }
+  return ok;
+}
+form.addEventListener('change', e => { update(); if (e.target.getAttribute('aria-invalid') === 'true') validate(e.target); });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const wrong = [...form.querySelectorAll('.field input')].filter(input => !validate(input));
+  if (wrong.length) return wrong[0].focus();
+  const invoice = picked('pay').value === 'Bank transfer', due = new Date(), end = new Date();
+  due.setDate(due.getDate() + 10);
+  end.setFullYear(end.getFullYear() + 1);
+  $('doneTitle').textContent = invoice ? 'Your invoice is ready' : 'Your badge is active';
+  $('doneText').textContent = invoice ? `Please pay by ${day(due)}. Your badge becomes active when the payment arrives.` : `You can use it until ${day(end)}.`;
+  const rows = [['Company', $('company').value], ['Package', picked('package').value], ['Payment', picked('pay').value], ['Total', $('total').textContent]];
+  $('summary').replaceChildren(...rows.flatMap(row => row.map((text, i) => Object.assign(document.createElement(i ? 'dd' : 'dt'), {textContent: text}))));
+  form.hidden = true; $('done').hidden = false; scrollTo(0, 0); $('done').focus({preventScroll: true});
+});
+$('back').onclick = () => { form.hidden = false; $('done').hidden = true; scrollTo(0, 0); };
+update();
+</script>
+</body>
+</html>

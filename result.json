@@ -1,0 +1,55 @@
+[
+    {
+        "id": "S-001",
+        "submitted_at": "2026-12-28T09:12:00+01:00",
+        "status": "ready_for_review",
+        "duplicate_of": null,
+        "matched_on": [],
+        "issues": [],
+        "data": {
+            "company": "Alpenspore GmbH",
+            "website": "https://alpenspore.example",
+            "contact_email": "lena@alpenspore.example",
+            "stage": "mvp",
+            "pitch": "Mushroom-based packaging that replaces polystyrene for Swiss watch shipping."
+        }
+    },
+    {
+        "id": "S-002",
+        "submitted_at": "2026-12-28T14:40:00+01:00",
+        "status": "needs_information",
+        "duplicate_of": null,
+        "matched_on": [],
+        "issues": [
+            {
+                "field": "stage",
+                "problem": "missing"
+            }
+        ],
+        "data": {
+            "company": "Seeblick Robotics AG",
+            "website": "https://seeblick-robotics.example",
+            "contact_email": "marco@seeblick-robotics.example",
+            "stage": null,
+            "pitch": "Small autonomous boats that measure water quality in lakes."
+        }
+    },
+    {
+        "id": "S-003",
+        "submitted_at": "2026-12-29T08:05:00+01:00",
+        "status": "possible_duplicate",
+        "duplicate_of": "S-001",
+        "matched_on": [
+            "website",
+            "company"
+        ],
+        "issues": [],
+        "data": {
+            "company": "AlpenSpore",
+            "website": "https://alpenspore.example",
+            "contact_email": "team@alpenspore.example",
+            "stage": "first_customers",
+            "pitch": "Compostable packaging grown from mushrooms."
+        }
+    }
+]
